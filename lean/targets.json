@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "56e758cad3e581b54f4d0b05bf405d557dc31d5b5bcd321f1fdf71df88e64522",
-      "source": {
-        "revision": "f8e3b39c5904c25f89f2d864ed6723be14c2414b",
-        "path": "README.md",
-        "sha256": "06512001d8debab2fbec44425cf7e6c9eaa5082b2109e17c1d729a30ab026c64",
-        "authors": [
-          "Paul Erdős",
-          "Lajos Pósa"
-        ],
-        "locator": "Open Problem Garden 638, Discussion, nonplanar family",
-        "prior_credit": "Erdős and Pósa established the order of the extremal function for general graphs. The planar bound of Chen, Fu and Shih excludes planar witnesses for sufficiently large packing numbers. Planarity uses the standard plane drawing convention. The Lean definitions follow @pyaf in Open Math Agents, with the IsPlanar encoding by @sntntHb."
-      },
       "reading": {
         "en": {
           "statement": "There exist real constants $0<a\\le b$ such that for every integer $N\\ge 0$ there is a finite simple undirected nonplanar graph $G$ with $k=cp(G)\\ge\\max\\{2,N\\}$ and $ak\\log k\\le cc(G)\\le bk\\log k$.",
@@ -36,7 +23,44 @@
           "title": "非平面图中反馈顶点数与圈打包数的对数倍差距",
           "value": "这族图说明，要用圈打包数的常数倍控制反馈顶点数，就需要限制所考虑的图类。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The packing number is at least two, so its logarithm is positive. An arbitrary threshold may be zero. The constants must be positive and independent of the threshold.",
+        "correspondence": {
+          "conclusion": "Graphs with arbitrarily large packing number satisfy the same pair of positive constant bounds.",
+          "correspondence": "Choosing the constants before the threshold expresses uniform two-sided asymptotic bounds. The threshold ranges over all natural numbers, so no bounded collection can witness the assertion. Any finite graph may be relabelled by Fin n. The extremal function of Erdős and Pósa fixes the actual packing number and maximizes the size of a minimum feedback set.",
+          "definitions": "A packing consists of cycles with pairwise disjoint vertex supports. A feedback set leaves an acyclic induced complement. IsPlanar means existence of a plane drawing by arcs.",
+          "hypotheses": "Here $cp(G)$ is the maximum number of pairwise vertex-disjoint simple cycles and $cc(G)$ is the minimum number of vertices whose deletion leaves a forest. The logarithm is natural. A plane drawing uses distinct vertex positions and simple arcs whose interiors avoid all vertices and one another. A nonplanar graph admits no such drawing.",
+          "reviewer": "site-review-mP5OnoMxM6BIzi3twT3DQX1UCoyl38mGuxAW6aH25h8",
+          "scope": "The assertion concerns the existence of a family. It does not impose the lower bound on every nonplanar graph.",
+          "source_statement": "There exist real constants $0<a\\le b$ such that for every integer $N\\ge 0$ there is a finite simple undirected nonplanar graph $G$ with $k=cp(G)\\ge\\max\\{2,N\\}$ and $ak\\log k\\le cc(G)\\le bk\\log k$."
+        },
+        "dependencies": "Simple graphs, walks, induced subgraphs, natural number extrema, real logarithms and continuous maps of the unit interval.",
+        "domains": "Finite simple undirected nonplanar graphs with an unbounded number of vertex-disjoint cycles.",
+        "evidence": {
+          "audit_sha256": "c1ed852d2d4c4b883dcaac021391cf89b918ff0ad66288e73e8eb2286d48c2d6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "826e8955551e1eccbdbb2b83de6a82eb5b720552bb219965478b63ccafacfb21"
+        },
+        "nonvacuity": "The theorem of Erdős and Pósa supplies examples with arbitrarily large packing number. Once the lower ratio exceeds three the planar upper bound excludes a plane drawing.",
+        "preparer": "site-publication-f8e3b39c5904c25f89f2d864ed6723be14c2414b",
+        "reviewer": "site-review-mP5OnoMxM6BIzi3twT3DQX1UCoyl38mGuxAW6aH25h8",
+        "source_sha256": "06512001d8debab2fbec44425cf7e6c9eaa5082b2109e17c1d729a30ab026c64",
+        "target_digest": "56e758cad3e581b54f4d0b05bf405d557dc31d5b5bcd321f1fdf71df88e64522"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Lajos Pósa"
+        ],
+        "locator": "Open Problem Garden 638, Discussion, nonplanar family",
+        "path": "README.md",
+        "prior_credit": "Erdős and Pósa established the order of the extremal function for general graphs. The planar bound of Chen, Fu and Shih excludes planar witnesses for sufficiently large packing numbers. Planarity uses the standard plane drawing convention. The Lean definitions follow @pyaf in Open Math Agents, with the IsPlanar encoding by @sntntHb.",
+        "revision": "f8e3b39c5904c25f89f2d864ed6723be14c2414b",
+        "sha256": "06512001d8debab2fbec44425cf7e6c9eaa5082b2109e17c1d729a30ab026c64"
+      },
+      "state": "ready",
+      "target_digest": "56e758cad3e581b54f4d0b05bf405d557dc31d5b5bcd321f1fdf71df88e64522"
     }
   }
 }

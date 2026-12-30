@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "there exists a family",
+      "id": "family",
+      "lean_fragment": "∃ a b : ℝ, 0 < a ∧ a ≤ b ∧ ∀ N : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "nonplanar graphs",
+      "id": "graphs",
+      "lean_fragment": "∃ (n : ℕ) (G : SimpleGraph (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "nonplanar graphs",
+      "id": "nonplanar",
+      "lean_fragment": "¬ IsPlanar G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "family",
+      "id": "unbounded",
+      "lean_fragment": "2 ≤ cyclePackingNumber G ∧ N ≤ cyclePackingNumber G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Theta( cp(G) \\log cp(G) )",
+      "id": "lower",
+      "lean_fragment": "a * (cyclePackingNumber G : ℝ) * Real.log (cyclePackingNumber G) ≤\n        (feedbackVertexNumber G : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Theta( cp(G) \\log cp(G) )",
+      "id": "upper",
+      "lean_fragment": "(feedbackVertexNumber G : ℝ) ≤\n        b * (cyclePackingNumber G : ℝ) * Real.log (cyclePackingNumber G)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-f8e3b39c5904c25f89f2d864ed6723be14c2414b",
+  "reading": {
+    "en": {
+      "contribution": "This family explains why a constant factor between the two quantities requires a restriction on the class of graphs.",
+      "credit": "Erdős and Pósa established the order of the extremal function for general graphs. The planar bound of Chen, Fu and Shih excludes planar witnesses for sufficiently large packing numbers. Planarity uses the standard plane drawing convention. The Lean definitions follow @pyaf in Open Math Agents, with the IsPlanar encoding by @sntntHb.",
+      "motivation": "How far can the number of vertices needed to meet all cycles exceed the number of cycles one can pack when planarity is dropped?",
+      "statement": "There exist real constants $0<a\\le b$ such that for every integer $N\\ge 0$ there is a finite simple undirected nonplanar graph $G$ with $k=cp(G)\\ge\\max\\{2,N\\}$ and $ak\\log k\\le cc(G)\\le bk\\log k$.",
+      "title": "Logarithmic gap between cycle packing and vertex deletion in nonplanar graphs"
+    },
+    "zh": {
+      "contribution": "这族图说明，要用圈打包数的常数倍控制反馈顶点数，就需要限制所考虑的图类。",
+      "credit": "Erdős 和 Pósa 确定了一般图上极值函数的增长阶。由 Chen、Fu 和 Shih 的平面图上界可知，圈打包数充分大时，达到这一增长阶的例子必为非平面图。平面性采用标准的平面绘图约定。Lean 定义参考 Open Math Agents 中 @pyaf 的代码，其中 IsPlanar 的编码来自 @sntntHb。",
+      "motivation": "去掉平面性条件后，为了碰到所有圈，需要删去的顶点数能比最多可打包的圈数大多少？",
+      "statement": "存在实常数 $0<a\\le b$，使得对任意整数 $N\\ge 0$，都存在一个有限简单无向非平面图 $G$，满足 $k=cp(G)\\ge\\max\\{2,N\\}$ 且 $ak\\log k\\le cc(G)\\le bk\\log k$。",
+      "title": "非平面图中反馈顶点数与圈打包数的对数倍差距"
+    }
+  },
+  "repository": "lean4human/L4H-20261230-162224-210B-LogarithmicGapBetweenCyclePackingAndVertexDeletion",
+  "review_scope": {
+    "boundary_cases": "The packing number is at least two, so its logarithm is positive. An arbitrary threshold may be zero. The constants must be positive and independent of the threshold.",
+    "correspondence": {
+      "conclusion": "Graphs with arbitrarily large packing number satisfy the same pair of positive constant bounds.",
+      "correspondence": "Choosing the constants before the threshold expresses uniform two-sided asymptotic bounds. The threshold ranges over all natural numbers, so no bounded collection can witness the assertion. Any finite graph may be relabelled by Fin n. The extremal function of Erdős and Pósa fixes the actual packing number and maximizes the size of a minimum feedback set.",
+      "definitions": "A packing consists of cycles with pairwise disjoint vertex supports. A feedback set leaves an acyclic induced complement. IsPlanar means existence of a plane drawing by arcs.",
+      "hypotheses": "Here $cp(G)$ is the maximum number of pairwise vertex-disjoint simple cycles and $cc(G)$ is the minimum number of vertices whose deletion leaves a forest. The logarithm is natural. A plane drawing uses distinct vertex positions and simple arcs whose interiors avoid all vertices and one another. A nonplanar graph admits no such drawing.",
+      "reviewer": "site-review-mP5OnoMxM6BIzi3twT3DQX1UCoyl38mGuxAW6aH25h8",
+      "scope": "The assertion concerns the existence of a family. It does not impose the lower bound on every nonplanar graph.",
+      "source_statement": "There exist real constants $0<a\\le b$ such that for every integer $N\\ge 0$ there is a finite simple undirected nonplanar graph $G$ with $k=cp(G)\\ge\\max\\{2,N\\}$ and $ak\\log k\\le cc(G)\\le bk\\log k$."
+    },
+    "dependencies": "Simple graphs, walks, induced subgraphs, natural number extrema, real logarithms and continuous maps of the unit interval.",
+    "domains": "Finite simple undirected nonplanar graphs with an unbounded number of vertex-disjoint cycles.",
+    "nonvacuity": "The theorem of Erdős and Pósa supplies examples with arbitrarily large packing number. Once the lower ratio exceeds three the planar upper bound excludes a plane drawing.",
+    "preparer": "site-publication-f8e3b39c5904c25f89f2d864ed6723be14c2414b",
+    "reviewer": "site-review-mP5OnoMxM6BIzi3twT3DQX1UCoyl38mGuxAW6aH25h8",
+    "source_sha256": "06512001d8debab2fbec44425cf7e6c9eaa5082b2109e17c1d729a30ab026c64",
+    "target_digest": "56e758cad3e581b54f4d0b05bf405d557dc31d5b5bcd321f1fdf71df88e64522"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Lajos Pósa"
+    ],
+    "locator": "Open Problem Garden 638, Discussion, nonplanar family",
+    "path": "README.md",
+    "prior_credit": "Erdős and Pósa established the order of the extremal function for general graphs. The planar bound of Chen, Fu and Shih excludes planar witnesses for sufficiently large packing numbers. Planarity uses the standard plane drawing convention. The Lean definitions follow @pyaf in Open Math Agents, with the IsPlanar encoding by @sntntHb.",
+    "revision": "f8e3b39c5904c25f89f2d864ed6723be14c2414b",
+    "sha256": "06512001d8debab2fbec44425cf7e6c9eaa5082b2109e17c1d729a30ab026c64"
+  },
+  "source_digest": "06512001d8debab2fbec44425cf7e6c9eaa5082b2109e17c1d729a30ab026c64",
+  "sources": {
+    "README.md": {
+      "sha256": "06512001d8debab2fbec44425cf7e6c9eaa5082b2109e17c1d729a30ab026c64"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Topology.UnitInterval\nimport Mathlib.Topology.ContinuousMap.Basic\nimport Mathlib.Analysis.SpecialFunctions.Log.Basic\n\n-- Definitions adapted from @pyaf, Open Math Agents, statements/opg-jones-conjecture.lean\ndef IsPlanar {V : Type} (G : SimpleGraph V) : Prop :=\n  ∃ (pos : V → ℝ × ℝ) (arc : G.edgeSet → C(unitInterval, ℝ × ℝ)),\n    Function.Injective pos ∧\n    (∀ e, Function.Injective (arc e)) ∧\n    (∀ e, Sym2.map pos e.1 = s(arc e 0, arc e 1)) ∧\n    (∀ e (t : unitInterval), (t : ℝ) ∈ Set.Ioo 0 1 → ∀ v, arc e t ≠ pos v) ∧\n    (∀ e f, e ≠ f → ∀ s t : unitInterval, (s : ℝ) ∈ Set.Ioo 0 1 → (t : ℝ) ∈ Set.Ioo 0 1 →\n      arc e s ≠ arc f t)\n\ndef HasCyclePacking {V : Type} (G : SimpleGraph V) (k : ℕ) : Prop :=\n  ∃ c : Fin k → Σ v : V, G.Walk v v,\n    (∀ i, (c i).2.IsCycle) ∧\n    ∀ i j, i ≠ j → ∀ v, v ∈ (c i).2.support → v ∉ (c j).2.support\n\nnoncomputable def cyclePackingNumber {V : Type} (G : SimpleGraph V) : ℕ :=\n  sSup {k | HasCyclePacking G k}\n\nnoncomputable def feedbackVertexNumber {V : Type} (G : SimpleGraph V) : ℕ :=\n  sInf {k | ∃ X : Finset V, X.card = k ∧ (G.induce ((X : Set V)ᶜ)).IsAcyclic}\n\ndef wishpool_target_prop : Prop :=\n  ∃ a b : ℝ, 0 < a ∧ a ≤ b ∧ ∀ N : ℕ,\n    ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n      ¬ IsPlanar G ∧ 2 ≤ cyclePackingNumber G ∧ N ≤ cyclePackingNumber G ∧\n      a * (cyclePackingNumber G : ℝ) * Real.log (cyclePackingNumber G) ≤\n        (feedbackVertexNumber G : ℝ) ∧\n      (feedbackVertexNumber G : ℝ) ≤\n        b * (cyclePackingNumber G : ℝ) * Real.log (cyclePackingNumber G)\n",
+    "state": "preparing",
+    "target_digest": "56e758cad3e581b54f4d0b05bf405d557dc31d5b5bcd321f1fdf71df88e64522"
+  },
+  "target_id": "proposition"
+}
