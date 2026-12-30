@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Threshold zero is allowed, but the separate lower bound of two on the packing number keeps the logarithm positive.",
+      "clause": "family",
+      "conclusion": "The existential constants and universal threshold encode an unbounded family with uniform two-sided asymptotic estimates.",
+      "definitions": "The conditions zero less than a and a at most b ensure positive lower and upper comparison constants.",
+      "dependencies": "Use the fixed 1965 theorem and its lower construction, not a logarithmic estimate on an arbitrary single chosen graph.",
+      "hypotheses": "The threshold is a natural number and the graph may depend on it, while neither constant may depend on that threshold.",
+      "nonvacuity": "Erdős and Pósa page 347 define the extremal function at each packing size; their lower-bound construction supplies arbitrarily large sizes.",
+      "quantifiers": "The two real constants are chosen before every threshold and graph. They are uniform across the whole selected family.",
+      "scope_and_credit": "The Garden asserts existence of a family. The uniform formulation preserves that scope and credits Erdős and Pósa for its growth order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty graph cannot satisfy the packing lower bound two, so a degenerate order cannot witness any threshold.",
+      "clause": "graphs",
+      "conclusion": "The selected graph must satisfy both estimates and the required packing threshold, rather than only a statement about abstract numbers.",
+      "definitions": "Fin n represents a finite labelled vertex domain. Every finite simple graph can be relabelled onto such a domain.",
+      "dependencies": "Relabelling preserves cycle supports, induced deletion, extrema and the existence or absence of a plane drawing.",
+      "hypotheses": "No regularity or connectivity condition is imposed on these witnesses; nonplanarity and the numerical bounds are separate conjuncts.",
+      "nonvacuity": "The probabilistic construction on pages 348 and 349 is a construction of finite simple graphs, to which finite relabelling applies.",
+      "quantifiers": "For each threshold an order n and a simple graph on Fin n are existentially selected after the uniform constants.",
+      "scope_and_credit": "The finite simple domain agrees with the Garden discussion and the inspected original extremal construction, rather than a directed variant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Choosing a larger initial threshold discards any small exceptional planar witnesses without altering unboundedness.",
+      "clause": "nonplanar",
+      "conclusion": "Such extremal witnesses cannot be planar; the target explicitly preserves the nonplanar qualification in the source sentence.",
+      "definitions": "Negating IsPlanar means absence of an injective vertex placement and compatible continuous edge arcs with disjoint interiors.",
+      "dependencies": "Erdős and Pósa provide the logarithmic lower examples; Chen, Fu and Shih’s abstract and Bonamy page 1 provide the planar linear bound.",
+      "hypotheses": "The lower ratio a times the logarithm can be made larger than the planar factor-three bound by choosing the packing number large.",
+      "nonvacuity": "The extremal lower bound and the independently corroborated planar factor-three bound ensure nonplanar examples exist arbitrarily far out.",
+      "quantifiers": "The existential witness for every threshold is required to fail the same IsPlanar predicate used for the planar conjecture.",
+      "scope_and_credit": "The publication separately credits the extremal theorem and the planar exclusion argument, so it does not attribute both to one paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N zero or one the lower bound two remains active. Larger N requires a correspondingly large packing number.",
+      "clause": "unbounded",
+      "conclusion": "The two lower bounds force packing numbers to be unbounded, excluding a fixed graph or a bounded collection of examples.",
+      "definitions": "The maximum is the supremum of the finite feasible packing sizes; on the finite domain this is an actual attained maximum.",
+      "dependencies": "The natural maximum bound is equivalent to the two conjuncts in Lean, and the real logarithm is evaluated only at positive packing size.",
+      "hypotheses": "The threshold applies to the packing number, not merely to the vertex count, which could grow by adding isolated vertices.",
+      "nonvacuity": "The extremal theorem fixes actual packing size k; choosing sufficiently large k gives a witness for every prescribed N.",
+      "quantifiers": "For each natural N the same selected graph must have packing number at least N and at least two.",
+      "scope_and_credit": "This is the asymptotic meaning of the source family, and not an assertion that every nonplanar graph has a logarithmic gap.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula avoids the zero logarithm at packing size one. Replacing the base of the logarithm would only rescale the constant.",
+      "clause": "lower",
+      "conclusion": "The feedback vertex number must grow at least as the packing number times its logarithm on the selected family.",
+      "definitions": "The packing number is cast to the reals before multiplication and natural logarithm, and the deletion number is cast similarly.",
+      "dependencies": "Their representing sets hit every cycle and hence are exactly feedback vertex sets; independent circuits mean vertex-disjoint cycles.",
+      "hypotheses": "Packing size at least two makes the logarithm strictly positive, so the asserted lower bound is mathematically substantive.",
+      "nonvacuity": "The lower-bound construction of Erdős and Pósa pages 348 and 349 gives large representing sets relative to independent cycle count.",
+      "quantifiers": "A single positive a works for every witness selected above the threshold; no graph-specific lower constant is permitted.",
+      "scope_and_credit": "The direction matches the Garden’s two-sided growth statement, and the publication credits the original lower-bound authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All selected packing sizes are at least two; choosing b larger if needed accommodates any retained finite initial range.",
+      "clause": "upper",
+      "conclusion": "The selected deletion number is at most b times the packing number times its logarithm, completing the two-sided comparison.",
+      "definitions": "The upper expression uses the same packing maximum, real cast and natural logarithm as the lower expression.",
+      "dependencies": "Erdős and Pósa pages 350 through 352 finish the representing-set upper bound; this is not a claimed planar factor-two proof.",
+      "hypotheses": "The finite simple graph domain is exactly the one needed for the general Erdős and Pósa feedback-set upper bound.",
+      "nonvacuity": "The general upper bound applies in particular to the lower-bound witnesses, so both estimates can hold for the same family.",
+      "quantifiers": "The same upper constant b applies to every selected witness, and is chosen together with a before all thresholds.",
+      "scope_and_credit": "Together with the lower clause this expresses the exact logarithmic growth order asserted by the Garden and supported by the 1965 theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "826e8955551e1eccbdbb2b83de6a82eb5b720552bb219965478b63ccafacfb21",
+  "repository": "lean4human/L4H-20261230-162224-210B-LogarithmicGapBetweenCyclePackingAndVertexDeletion",
+  "reviewer_operation": "site-review-mP5OnoMxM6BIzi3twT3DQX1UCoyl38mGuxAW6aH25h8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover uniform positive constants, finite simple graph witnesses, explicit nonplanarity, unbounded packing, and both logarithmic inequalities. The complete manuscript and exact Lean bytes agree with both language versions. The source asymptotic statement was compared with the 1965 extremal theorem and its lower and upper arguments. The planar factor-three bound justifies retaining only sufficiently large nonplanar witnesses. Compilation is not claimed.",
+  "source_digest": "06512001d8debab2fbec44425cf7e6c9eaa5082b2109e17c1d729a30ab026c64",
+  "target_id": "proposition"
+}
