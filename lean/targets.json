@@ -9,5 +9,34 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261230-162224-210B-LogarithmicGapBetweenCyclePackingAndVertexDeletion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "56e758cad3e581b54f4d0b05bf405d557dc31d5b5bcd321f1fdf71df88e64522",
+      "source": {
+        "revision": "f8e3b39c5904c25f89f2d864ed6723be14c2414b",
+        "path": "README.md",
+        "sha256": "06512001d8debab2fbec44425cf7e6c9eaa5082b2109e17c1d729a30ab026c64",
+        "authors": [
+          "Paul Erdős",
+          "Lajos Pósa"
+        ],
+        "locator": "Open Problem Garden 638, Discussion, nonplanar family",
+        "prior_credit": "Erdős and Pósa established the order of the extremal function for general graphs. The planar bound of Chen, Fu and Shih excludes planar witnesses for sufficiently large packing numbers. Planarity uses the standard plane drawing convention. The Lean definitions follow @pyaf in Open Math Agents, with the IsPlanar encoding by @sntntHb."
+      },
+      "reading": {
+        "en": {
+          "statement": "There exist real constants $0<a\\le b$ such that for every integer $N\\ge 0$ there is a finite simple undirected nonplanar graph $G$ with $k=cp(G)\\ge\\max\\{2,N\\}$ and $ak\\log k\\le cc(G)\\le bk\\log k$.",
+          "title": "Logarithmic gap between cycle packing and vertex deletion in nonplanar graphs",
+          "value": "This family explains why a constant factor between the two quantities requires a restriction on the class of graphs."
+        },
+        "zh": {
+          "statement": "存在实常数 $0<a\\le b$，使得对任意整数 $N\\ge 0$，都存在一个有限简单无向非平面图 $G$，满足 $k=cp(G)\\ge\\max\\{2,N\\}$ 且 $ak\\log k\\le cc(G)\\le bk\\log k$。",
+          "title": "非平面图中反馈顶点数与圈打包数的对数倍差距",
+          "value": "这族图说明，要用圈打包数的常数倍控制反馈顶点数，就需要限制所考虑的图类。"
+        }
+      }
+    }
+  }
 }
